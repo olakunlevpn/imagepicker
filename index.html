@@ -1,0 +1,271 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImagePicker Demo</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/demo.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/jcrop.css">
+    <link rel="stylesheet" href="assets/css/imgpicker.css">
+
+    <!-- JavaScript -->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jquery.Jcrop.min.js"></script>
+    <script src="assets/js/jquery.imgpicker.js"></script>
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">ImagePicker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link"
+                            href="https://imagepickerdocs.netlify.app/">Documentation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="http://maylancer.org">© Olakunlevpn</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main">
+        <div class="container">
+            <div class="box">
+                <div class="header"
+                    style="background-image: url('https://placehold.co/798x200/5D6975/fff?text=Upload+photo');">
+                    <div class="avatar-container">
+                        <!-- This button opens the avatar modal ( data-ip-modal="#avatarModal" ) -->
+                        <button type="button" class="btn btn-secondary edit-avatar" data-ip-modal="#avatarModal"
+                            title="Edit avatar"><i class="icon-edit"></i></button>
+
+                        <img src="//www.gravatar.com/avatar/0?d=mm&s=150" id="avatar">
+                    </div>
+
+                    <!-- This button opens the header modal ( data-ip-modal="#headerModal" ) -->
+                    <button type="button" class="btn btn-secondary edit-header" data-ip-modal="#headerModal"
+                        title="Edit header"><i class="icon-edit"></i></button>
+                </div>
+                <div class="content clearfix">
+
+                    <!-- This button opens the background modal ( data-ip-modal="#bgModal" ) -->
+                    <button type="button" class="btn btn-secondary edit-bg" data-ip-modal="#bgModal">Edit
+                        background</button>
+
+                    <h2>Examples:</h2>
+                    <ul>
+                        <li class="active"><a href="index.html">Main demo</a></li>
+                        <li><a href="example-modal.html">Modal basic</a></li>
+                        <li><a href="example-inline.html">Inline basic</a></li>
+                        <li><a href="example-autoload.html">Autoload image</a></li>
+                        <li><a href="example-multi.html">Multiple images</a></li>
+                        <li><a href="example-zero-interface.html">Zero interface</a></li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Avatar Modal -->
+    <div class="ip-modal" id="avatarModal">
+        <div class="ip-modal-dialog">
+            <div class="ip-modal-content">
+                <div class="ip-modal-header">
+                    <a class="ip-close" title="Close">&times;</a>
+                    <h4 class="ip-modal-title">Change avatar</h4>
+                </div>
+                <div class="ip-modal-body">
+                    <div class="btn btn-primary ip-upload">Upload <input type="file" name="file" class="ip-file">
+                    </div>
+                    <button type="button" class="btn btn-primary ip-webcam">Webcam</button>
+                    <button type="button" class="btn btn-info ip-edit">Edit</button>
+                    <button type="button" class="btn btn-danger ip-delete">Delete</button>
+
+                    <div class="alert ip-alert"></div>
+                    <div class="ip-info">To crop this image, drag a region below and then click "Save Image"</div>
+                    <div class="ip-preview"></div>
+                    <div class="ip-rotate">
+                        <button type="button" class="btn btn-light ip-rotate-ccw" title="Rotate counter-clockwise"><i
+                                class="icon-ccw"></i></button>
+                        <button type="button" class="btn btn-light ip-rotate-cw" title="Rotate clockwise"><i
+                                class="icon-cw"></i></button>
+                    </div>
+                    <div class="ip-progress">
+                        <div class="text">Uploading</div>
+                        <div class="progress progress-striped active">
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ip-modal-footer">
+                    <div class="ip-actions">
+                        <button type="button" class="btn btn-success ip-save">Save Image</button>
+                        <button type="button" class="btn btn-primary ip-capture">Capture</button>
+                        <button type="button" class="btn btn-secondary ip-cancel">Cancel</button>
+                    </div>
+                    <button type="button" class="btn btn-secondary ip-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end Modal -->
+
+    <!-- Header Modal -->
+    <div class="ip-modal" id="headerModal">
+        <div class="ip-modal-dialog">
+            <div class="ip-modal-content">
+                <div class="ip-modal-header">
+                    <a class="ip-close" title="Close">&times;</a>
+                    <h4 class="ip-modal-title">Change header</h4>
+                </div>
+                <div class="ip-modal-body">
+                    <div class="btn btn-primary ip-upload">Upload <input type="file" name="file" class="ip-file">
+                    </div>
+                    <!-- <button type="button" class="btn btn-primary ip-webcam">Webcam</button> -->
+                    <button type="button" class="btn btn-info ip-edit">Edit</button>
+                    <button type="button" class="btn btn-danger ip-delete">Delete</button>
+
+                    <div class="alert ip-alert"></div>
+                    <div class="ip-info">To crop this image, drag a region below and then click "Save Image"</div>
+                    <div class="ip-preview"></div>
+                    <div class="ip-rotate">
+                        <button type="button" class="btn btn-light ip-rotate-ccw" title="Rotate counter-clockwise"><i
+                                class="icon-ccw"></i></button>
+                        <button type="button" class="btn btn-light ip-rotate-cw" title="Rotate clockwise"><i
+                                class="icon-cw"></i></button>
+                    </div>
+                    <div class="ip-progress">
+                        <div class="text">Uploading</div>
+                        <div class="progress progress-striped active">
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ip-modal-footer">
+                    <div class="ip-actions">
+                        <button type="button" class="btn btn-success ip-save">Save Image</button>
+                        <button type="button" class="btn btn-primary ip-capture">Capture</button>
+                        <button type="button" class="btn btn-secondary ip-cancel">Cancel</button>
+                    </div>
+                    <button type="button" class="btn btn-secondary ip-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end Modal -->
+
+    <!-- Header Modal -->
+    <div class="ip-modal" id="bgModal">
+        <div class="ip-modal-dialog">
+            <div class="ip-modal-content">
+                <div class="ip-modal-header">
+                    <a class="ip-close" title="Close">&times;</a>
+                    <h4 class="ip-modal-title">Change background</h4>
+                </div>
+                <div class="ip-modal-body">
+                    <div class="btn btn-primary ip-upload">Upload <input type="file" name="file" class="ip-file">
+                    </div>
+                    <!-- <button type="button" class="btn btn-primary ip-webcam">Webcam</button> -->
+                    <button type="button" class="btn btn-info ip-edit">Edit</button>
+                    <button type="button" class="btn btn-danger ip-delete">Delete</button>
+
+                    <div class="alert ip-alert"></div>
+                    <div class="ip-info">To crop this image, drag a region below and then click "Save Image"</div>
+                    <div class="ip-preview"></div>
+                    <div class="ip-rotate">
+                        <button type="button" class="btn btn-light ip-rotate-ccw" title="Rotate counter-clockwise"><i
+                                class="icon-ccw"></i></button>
+                        <button type="button" class="btn btn-light ip-rotate-cw" title="Rotate clockwise"><i
+                                class="icon-cw"></i></button>
+                    </div>
+                    <div class="ip-progress">
+                        <div class="text">Uploading</div>
+                        <div class="progress progress-striped active">
+                            <div class="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ip-modal-footer">
+                    <div class="ip-actions">
+                        <button type="button" class="btn btn-success ip-save">Save Image</button>
+                        <button type="button" class="btn btn-primary ip-capture">Capture</button>
+                        <button type="button" class="btn btn-secondary ip-cancel">Cancel</button>
+                    </div>
+                    <button type="button" class="btn btn-secondary ip-close">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end Modal -->
+
+    <script>
+        $(function () {
+            var time = function () { return '?' + new Date().getTime() };
+
+            // Avatar setup
+            $('#avatarModal').imgPicker({
+                url: 'server/upload_avatar.php',
+                aspectRatio: 1, // Crop aspect ratio
+                // Delete callback
+                deleteComplete: function () {
+                    $('#avatar').attr('src', '//gravatar.com/avatar/0?d=mm&s=150');
+                    this.modal('hide');
+                },
+                // Crop success callback
+                cropSuccess: function (image) {
+                    console.log(image);
+                    $('#avatar').attr('src', image.versions.avatar.url + time());
+                    this.modal('hide');
+                },
+                // Send some custom data to server
+                data: {
+                    key: 'value',
+                }
+            });
+
+            // Header setup
+            $('#headerModal').imgPicker({
+                url: 'server/upload_header.php',
+                aspectRatio: 798 / 200,
+                deleteComplete: function () {
+                    $('.header').css('background-image', 'url(//placehold.it/798x200/5D6975/fff?text=Upload+photo)');
+                    this.modal('hide');
+                },
+                cropSuccess: function (image) {
+                    $('.header').css('background-image', 'url(' + image.versions.header.url + time() + ')');
+                    this.modal('hide');
+                }
+            });
+
+            // Background setup
+            $('#bgModal').imgPicker({
+                url: 'server/upload_bg.php',
+                aspectRatio: 16 / 9,
+                deleteComplete: function () {
+                    $('body').css('background-image', 'none');
+                    this.modal('hide');
+                },
+                cropSuccess: function (image) {
+                    $('body').css('background-image', 'url(' + image.versions.bg.url + time() + ')');
+                    this.modal('hide');
+                }
+            });
+
+            // Demo only
+            // $('.navbar-toggle').on('click',function(){$('.navbar-nav').toggleClass('navbar-collapse')});
+            // $(window).resize(function(e){if($(document).width()>=430)$('.navbar-nav').removeClass('navbar-collapse')});
+        });
+    </script>
+</body>
+
+</html>
